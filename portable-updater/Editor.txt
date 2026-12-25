@@ -1,0 +1,27 @@
+QuickDub Simple Editor | Portable Saffron
+Close QuickDub. Extract separately and run Setup.exe.
+Select the existing folder containing App and Start_Dubbing.cmd.
+Use Restore.cmd to undo program changes. Keep Backups.
+Requires the portable app. Managed Windows installers are separate.
+
+Open Dialogue editor, edit Telugu, select an emotion and voice, then
+Dub & listen. The first click saves edits and generates audio. Repeat
+with the same settings to reuse that take. For another performance use
+More tools > New take. Dubbed line plays the current take.
+Changing dialogue text asks before clearing the line's take list.
+
+Normal is stored as Natural. It ignores emotion strength, does not apply
+original pitch/energy and avoids the expressive mix on new editor takes.
+Choose a Telugu preset to avoid conditioning on a Japanese reference.
+Mithi / Satvik and Mithi / Nakul are example offline male voices.
+MithiOffline is installed with the Yes option. The Svara presets
+require the local Svara backend. Unlock a locked speaker before switching.
+The voice choice is per line inside this editor. Main Takes and batch
+generation use the main engine. To avoid a reference for every line,
+select Mithi in the main window and set the voice for each speaker there.
+
+OmniVoice still uses a reference. New editor takes request natural duration
+and require a backend supporting omitted duration. Fast dialogue may still
+be sped up to fit. Use More tools to adjust timing and pronunciation.
+Mithi uses pitch, pacing and pauses. Svara supports limited emotion tags.
+Neither guarantees native acting. The patch contains no new model weights.

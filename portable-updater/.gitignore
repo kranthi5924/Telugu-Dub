@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+MithiOffline/
+Setup.exe
+src/*.a
+src/*.dll
+src/*.obj
+src/*.o
+src/launch.s

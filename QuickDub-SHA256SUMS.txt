@@ -1,0 +1,2 @@
+cad9282ea344d4ca2ae3b57a370fcede43d12dfb91d722db1d045bc400d45324  QuickDub_Fresh_Win64.zip
+bd40d3a2eb68d620363e9f95221f8d22e0db6bf7d115d30a8366550ccf953c6f  QuickDub_Portable_Setup.zip
