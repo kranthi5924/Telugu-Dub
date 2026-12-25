@@ -1,0 +1,108 @@
+{
+  "wizard.py": {
+    "accepted": [
+      "ceca1d7b37a0fc0234092e5e39f7db823881c1b646341e556d2b6dc23aab518b",
+      "37935a629eb83c4dbecc151273b51162b958ce9cf2ab49c7dfe8526a03728437",
+      "1b09d4e02aa105919180381272b0805a4e30d5a4f34587c42bb92632da1466f9",
+      "f39d28039be7a4747bace03fb7a563980b190bf1117a2490b0b3c2ff5b6b9e8d",
+      "bb5f323bc49d8af1e0502ad3495ccae94bfb7d14a34e40f718ab176651354f81",
+      "6b88fc3df19073657cab0309c448b5cce64bf5e41aa866609062902ffb3fef4d",
+      "1b018d5379c2a57ef64b2426b5941c382671b53ab30967af933edd92c54720a7",
+      "258fd24ed8501c8bf741289d45e1c7e255623b3818766126ea88f1f8764f32fc"
+    ],
+    "new": "258fd24ed8501c8bf741289d45e1c7e255623b3818766126ea88f1f8764f32fc",
+    "optional": false
+  },
+  "wizard_telugu.py": {
+    "accepted": [
+      "ceca1d7b37a0fc0234092e5e39f7db823881c1b646341e556d2b6dc23aab518b",
+      "37935a629eb83c4dbecc151273b51162b958ce9cf2ab49c7dfe8526a03728437",
+      "1b09d4e02aa105919180381272b0805a4e30d5a4f34587c42bb92632da1466f9",
+      "f39d28039be7a4747bace03fb7a563980b190bf1117a2490b0b3c2ff5b6b9e8d",
+      "bb5f323bc49d8af1e0502ad3495ccae94bfb7d14a34e40f718ab176651354f81",
+      "6b88fc3df19073657cab0309c448b5cce64bf5e41aa866609062902ffb3fef4d",
+      "1b018d5379c2a57ef64b2426b5941c382671b53ab30967af933edd92c54720a7",
+      "258fd24ed8501c8bf741289d45e1c7e255623b3818766126ea88f1f8764f32fc"
+    ],
+    "new": "258fd24ed8501c8bf741289d45e1c7e255623b3818766126ea88f1f8764f32fc",
+    "optional": true
+  },
+  "wizard_svara.py": {
+    "accepted": [
+      "ceca1d7b37a0fc0234092e5e39f7db823881c1b646341e556d2b6dc23aab518b",
+      "37935a629eb83c4dbecc151273b51162b958ce9cf2ab49c7dfe8526a03728437",
+      "1b09d4e02aa105919180381272b0805a4e30d5a4f34587c42bb92632da1466f9",
+      "f39d28039be7a4747bace03fb7a563980b190bf1117a2490b0b3c2ff5b6b9e8d",
+      "bb5f323bc49d8af1e0502ad3495ccae94bfb7d14a34e40f718ab176651354f81",
+      "6b88fc3df19073657cab0309c448b5cce64bf5e41aa866609062902ffb3fef4d",
+      "1b018d5379c2a57ef64b2426b5941c382671b53ab30967af933edd92c54720a7",
+      "258fd24ed8501c8bf741289d45e1c7e255623b3818766126ea88f1f8764f32fc"
+    ],
+    "new": "258fd24ed8501c8bf741289d45e1c7e255623b3818766126ea88f1f8764f32fc",
+    "optional": true
+  },
+  "dialogue_editor.py": {
+    "accepted": [
+      "33b95d35f25fa2b734ef7118593e05dd3f363180b3501e271b6ea5f8f038e9b3",
+      "5a44e834fab20ae015c1e6190f31e110e5c93336606081493143f8018a6f70ef",
+      "fa9bd6ddee7b133a5e3172ffa981d88e74e8467dbaeba7cc58fe2f7a4bbbc0dc",
+      "74b23578d14f4d35d4b0c793c0b2e361edefa96d97e533f0c77655d9d96b06b7",
+      "2c8bc2e96d35e57b93ae4e2b8e6cbbb85d4a1b364e33232669d5d877005d2793"
+    ],
+    "new": "2c8bc2e96d35e57b93ae4e2b8e6cbbb85d4a1b364e33232669d5d877005d2793",
+    "optional": false
+  },
+  "studio_svara.py": {
+    "accepted": [
+      "b483f42ff5974f1272936debccd57bc7d7b30ac7db08225f547a4246068a3bc5",
+      "ef4a8739b3cd59cfd60c9cf1aca64dd5f5280d1b8f67b2b5efb4b606d05228e2",
+      "42b2b9dc0a9916828c765ebf8185cecdaea5329d90e4e04d5ab51d48c33c1aa1"
+    ],
+    "new": "42b2b9dc0a9916828c765ebf8185cecdaea5329d90e4e04d5ab51d48c33c1aa1",
+    "optional": false
+  },
+  "performance.py": {
+    "accepted": [
+      null,
+      "943d7d77a5fd2053f200c53b97939ed00653dd42047c3de3f2618b44dbab8d57",
+      "c0d34f1082cb352aa8bc045432cb6a2cfa0523a999303ec0c0f8834269610ef3",
+      "7ace84665dfc796a29c8fc56aba734acfa75d7ceba4951ae18304ea42fed4778",
+      "789b6613d870d527bf8c48bd096cba33f69ff3f17108c79a032f32e756e22b4b",
+      "16ed133f306674ad19b4269489e662023344dbb4df08cbf05a90013613910ac1"
+    ],
+    "new": "16ed133f306674ad19b4269489e662023344dbb4df08cbf05a90013613910ac1",
+    "optional": false
+  },
+  "embedded_subtitles.py": {
+    "accepted": [
+      null,
+      "868b9891c4b8b1f3d487d9d40dcb840f97c9b0bce5cb186d0f5cea0abe53d0d2"
+    ],
+    "new": "868b9891c4b8b1f3d487d9d40dcb840f97c9b0bce5cb186d0f5cea0abe53d0d2",
+    "optional": false
+  },
+  "qd_mithi.py": {
+    "accepted": [
+      null,
+      "329c03c66dcc9b2c7076cce88e3e2a585dc82efa1f9c071a7ed59c2cdd365900"
+    ],
+    "optional": false,
+    "new": "329c03c66dcc9b2c7076cce88e3e2a585dc82efa1f9c071a7ed59c2cdd365900"
+  },
+  "qd_timeline.py": {
+    "accepted": [
+      null,
+      "483b338cbdf15aa74e91130deafd8402d0fc0efee8500a93617cacdb52927651"
+    ],
+    "optional": false,
+    "new": "483b338cbdf15aa74e91130deafd8402d0fc0efee8500a93617cacdb52927651"
+  },
+  "qd_cleanup.py": {
+    "accepted": [
+      null,
+      "df3258db3472df894338f7ce06be96049a6cc5c22f6d50d5ff7dd6887a179dec"
+    ],
+    "optional": false,
+    "new": "df3258db3472df894338f7ce06be96049a6cc5c22f6d50d5ff7dd6887a179dec"
+  }
+}

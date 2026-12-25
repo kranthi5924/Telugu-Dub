@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuickDub Fresh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111215;color:#f6f6f7;font:14px 'Segoe UI',sans-serif;--gold:#ffab52;--edge:#383a40}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#1a1b1f;border-bottom:1px solid var(--edge);padding:14px 3vw;position:sticky;top:0;z-index:2}h2{font-size:20px;letter-spacing:-.6px;margin:0 12px 0 0}b,em{color:var(--gold);font-style:normal}main{margin:20px auto;width:min(94vw,1450px)}section,aside,dialog{background:#1b1d21;color:inherit;border:1px solid var(--edge);border-radius:13px;padding:17px;min-width:0}button,select,input,textarea,.btn{background:#292b30;color:inherit;border:1px solid #404249;border-radius:7px;font:inherit;padding:9px 12px;min-width:0;max-width:100%}button,.btn,select{cursor:pointer}button:hover,.btn:hover{border-color:var(--gold)}.primary{background:var(--gold);color:#221609;font-weight:700;border-color:transparent}button:disabled{opacity:.5;cursor:wait}input,textarea{background:#121316}textarea{font:19px/1.6 'Nirmala UI',sans-serif;width:100%;resize:vertical}label:not(.btn),small,summary{color:#b4b7c0;font-size:13px}label:not(.btn){display:grid;gap:6px;flex:1;min-width:92px}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}video{width:100%;background:#070809;aspect-ratio:16/9;border-radius:8px;max-height:49vh}nav{margin-bottom:16px}.gap,.row{margin-top:12px}.grow{flex:1}summary{cursor:pointer;padding:12px 0}#lines{max-height:285px;overflow:auto}.line{display:grid;grid-template-columns:44px 105px 130px 1fr 70px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--edge);padding:10px 8px;align-items:center}.line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.active{background:#372b21;border-left:3px solid var(--gold)}#status{color:#ffc98e;max-width:50vw;overflow-wrap:anywhere}#hint{font:15px 'Nirmala UI',sans-serif;padding:10px 0;color:#b8c5d6}#sub{font:20px 'Nirmala UI',sans-serif;text-align:center;min-height:34px;margin-top:8px}dialog{width:540px}dialog::backdrop{background:#000a}#project{width:190px}#history{max-width:170px}#alert{color:#ffbd88}#progress{width:100%;accent-color:var(--gold)}.danger{color:#ff9a99}#cancel{display:none}input[type=file]{display:none}body.working main,body.working header>button:not(#cancel){pointer-events:none;opacity:.72}body.working #cancel{display:block}body.working header{pointer-events:auto}@media(max-width:900px){.layout{grid-template-columns:1fr}.line{grid-template-columns:35px 70px 90px 1fr 50px}header{position:static}}
+</style>
+<header><h2><b>▥</b> QuickDub <em>Fresh</em></h2><button id="projects">Projects</button><input id="project" aria-label="Project name" placeholder="Project name"><button id="save">Save</button><span class="grow" id="status" role="status">Starting local engine…</span><button id="cancel">Stop after line</button><small>Mithi · Offline</small></header>
+<main>
+<nav><label class="btn">Open video<input id="file" type="file" accept="video/*,audio/*,.mkv"></label><label class="btn">Import Telugu SRT<input id="srt" type="file" accept=".srt"></label><label class="btn">Original SRT<input id="orig" type="file" accept=".srt"></label><button id="tracks">Extract MKV SRT</button><span class="grow"></span><button id="batch">Dub missing lines</button><select id="format" aria-label="Export format"><option>QuickDub SRT</option><option>Plain SRT</option><option>Dub WAV</option><option>Video WebM</option></select><button class="primary" id="export">Export</button></nav>
+<div class="layout"><section><video id="v" playsinline controls></video><div id="sub"></div><div class="row"><button id="original">▶ Full original</button><button id="dubbed">▶ Dubbed so far</button><button id="stop">■ Stop</button><small id="media">Select a local video or audio file</small></div><div class="row"><button id="oline">Original line</button><button id="dline">Dubbed line</button><button id="raw">Raw take</button><select aria-label="Takes" id="history"></select></div>
+<details class="gap"><summary>Timing, trim &amp; lip sync</summary><div class="row"><label>Start (s)<input id="start" type="number" step=".01" min="0"></label><label>End (s)<input id="end" type="number" step=".01" min="0"></label><label>Dub shift (ms)<input id="offset" type="number" step="10"></label></div><div class="row"><label>Trim start (ms)<input id="left" type="number" min="0" step="10"></label><label>Trim end (ms)<input id="right" type="number" min="0" step="10"></label><button id="earlier">−50 ms</button><button id="later">+50 ms</button><button id="reset">Reset trim</button></div><p id="alert"></p></details></section>
+<aside><div style="display:flex;align-items:center;gap:6px"><b class="grow" id="num">Line 1</b><button id="prev">‹ Previous</button><button id="next">Next ›</button></div>
+<div class="row"><label>Speaker<input id="speaker"></label><label>Telugu voice<select id="voice"></select></label></div>
+<div class="row"><button id="assign">Use voice for this speaker</button></div>
+<div id="hint"></div><label>Telugu dialogue<textarea id="text" rows="3" lang="te" placeholder="ఇక్కడ తెలుగు డైలాగ్ రాయండి"></textarea></label>
+<div class="row"><label>Emotion<select id="emotion"></select></label><label>Intensity <span id="percent"></span><input id="strength" type="range" min="0" max="100"></label></div>
+<details><summary>Pronunciation &amp; original text</summary><label>Pronounce instead<textarea id="spoken_text" rows="2"></textarea></label><label>Original dialogue<textarea rows="2" id="source"></textarea></label></details>
+<div class="row"><button class="primary grow" id="generate">Dub &amp; listen</button><button id="take">New take</button></div><p><small>Normal uses a Telugu preset without original voice matching. Emotions adjust pitch, pauses and phrasing.</small></p></aside></div>
+<section class="gap"><nav><h2>Dialogues</h2><small id="count"></small><span class="grow"></span><button id="add">+ Add line</button><button id="remove">Remove line</button></nav><div id="lines"></div></section>
+</main><dialog id="library"><nav><h2 class="grow">Projects</h2><button id="new">+ New project</button><button id="close">Close</button></nav><div id="items"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),v=$('v'),statusMsg=t=>$('status').textContent=t;
+let p,i=0,ac,sourceNode,rawAudio,stopTimer,dirty=false,working=false,cancel=false,url,lastFile,recording;
+const row=()=>p.rows[i],take=r=>r.takes[r.pick],path=t=>'audio/'+p.id+'/'+t.id;
+async function api(route,q={}){const res=await fetch(route,{method:'POST',headers:{'X-QD':'1'},body:JSON.stringify(q)}),x=await res.json();if(!res.ok)throw Error(x);return x}
+function error(e){statusMsg(e.message||String(e));console.error(e)}
+function bind(id,fn,ev='onclick'){$(id)[ev]=async()=>{try{await fn()}catch(e){error(e)}}}
+function options(id,arr){$(id).replaceChildren(...arr.map((s,n)=>new Option(s,s)))}
+function blank(start=0){return {start,end:start+3,text:'',speaker:'Speaker',voice:'Satvik',emotion:'Normal',strength:60,offset:0,left:0,right:0,pick:0,takes:[]}}
+function num(n){return Math.round(n*1000)/1000}
+const fields=['text','speaker','voice','emotion','strength','start','end','left','right','offset','source','spoken_text'];
+function stale(r){let t=take(r);return t&&(t.text!==r.text||t.voice!==r.voice||t.emotion!==r.emotion||t.strength!==r.strength||(t.spoken||'')!==(r.spoken_text||''))}
+function saveEdits(){if(!p||!row())return;let r=row();if(r.text!==$('text').value&&$('spoken_text').value===r.spoken_text){$('spoken_text').value=''}for(const id of fields){let x=$(id);r[id]=['range','number'].includes(x.type)?Number(x.value):x.value}p.name=$('project').value.trim()||'Untitled';dirty=true;update()}
+function update(){const r=row(),t=take(r);$('strength').disabled=r.emotion==='Normal';$('percent').textContent=r.emotion==='Normal'?'Off':r.strength+'%';$('hint').textContent=r.source||'';$('alert').textContent=t?('Raw '+t.duration.toFixed(2)+' s · Slot '+num(r.end-r.start)+' s · '+t.voice+' / '+t.emotion):'No takes yet';$('count').textContent=p.rows.filter(r=>take(r)).length+' / '+p.rows.length+' dubbed';$('num').textContent='Line '+(i+1)+' / '+p.rows.length}
+function render(){let frag=document.createDocumentFragment();p.rows.forEach((r,n)=>{let b=document.createElement('button');b.className='line'+(n===i?' active':'');for(let s of [n+1,r.start.toFixed(2)+' s',r.speaker,r.text||'Empty dialogue',stale(r)?'Edited':take(r)?'✓ Ready':'—']){let a=document.createElement('span');a.textContent=s;b.append(a)}b.onclick=()=>show(n);frag.append(b)});$('lines').replaceChildren(frag);let b=$('lines').children[i];if(b)$('lines').scrollTop=b.offsetTop-$('lines').children[0].offsetTop-65}
+function show(n){stop();i=Math.max(0,Math.min(p.rows.length-1,n));let r=row();for(const id of fields)$(id).value=r[id]??'';$('project').value=p.name;$('history').replaceChildren(...r.takes.map((t,j)=>new Option('Take '+(j+1)+' · '+t.voice,j)));$('history').selectedIndex=r.takes.length?r.pick:-1;update();render();$('sub').textContent=r.text;if(v.readyState)v.currentTime=r.start}
+for(let f of [...fields,'project']){$(f).oninput=()=>{saveEdits();statusMsg('Edited · save project')};$(f).onchange=()=>{saveEdits();render()}}
+async function save(){saveEdits();await api('save',p);dirty=false;statusMsg('Project saved')}
+function stop(){clearTimeout(stopTimer);v.pause();if(sourceNode){try{sourceNode.stop()}catch{}sourceNode=null}if(rawAudio)rawAudio.pause();if(recording&&recording.state==='recording')recording.stop();v.muted=false}
+function release(){stop();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);url=null;$('file').value='';$('media').textContent='Select a local video or audio file'}
+async function load(x){release();p=x;if(!p.rows.length)p.rows=[blank()];dirty=false;show(0);statusMsg('Ready · '+p.name)}
+async function create(){let name=prompt('Project name','Telugu dub');if(!name?.trim())return;if(p&&dirty)await save();await load(await api('new',{name}));$('library').close()}
+async function library(){if(dirty)await save();stop();let list=await api('list');$('items').replaceChildren();for(let item of list.items){let div=document.createElement('div');div.className='row';let title=document.createElement('span');title.className='grow';title.textContent=item.name+' · '+item.count+' lines · '+item.status;div.append(title);
+function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=()=>fn().catch(e=>alert(e.message));div.append(b)}
+if(item.status==='Active'){btn('Open',async()=>{await load(await api('open',item));$('library').close()});if(item.id!==p.id)btn('Trash',async()=>{await api('status',{...item,status:'Trash'});await library()})}
+else {btn('Restore',async()=>{await api('status',{...item,status:'Active'});await library()});btn('Delete permanently',async()=>{if(prompt('All takes will be deleted permanently. Type the project name to confirm: '+item.name)===item.name){await api('delete',{...item,confirm:item.name});await library()}})}
+$('items').append(div)}if(!$('library').open)$('library').showModal()}
+bind('tracks',async()=>{let path=prompt('Paste the full MKV file path from File Explorer. The file stays on this PC.');if(!path)return;statusMsg('Reading subtitle tracks…');let tracks=await api('tracks',{path});if(!tracks.length)throw Error('No supported text subtitles. Import a separate SRT.');let id=prompt('Download a track by number. Import the SRT as Original SRT or Telugu SRT.\n'+tracks.map((t,n)=>(n+1)+'   '+t.name).join('\n'),'1');if(!tracks[id-1])return;saveFile(new Blob(['\ufeff',tracks[id-1].srt],{type:'text/plain;charset=utf-8'}),'Track-'+id+'.srt');statusMsg('Subtitle file ready')})
+bind('projects',library);bind('new',create);bind('close',()=>$('library').close());bind('save',save);bind('prev',()=>show(i-1));bind('next',()=>show(i+1));bind('add',()=>{let r=row();p.rows.splice(i+1,0,{...blank(r.end),speaker:r.speaker,voice:r.voice});dirty=true;show(i+1)});bind('remove',()=>{if(confirm('Remove the selected line?')){p.rows.splice(i,1);if(!p.rows.length)p.rows.push(blank());dirty=true;show(i)}})
+bind('history',()=>{row().pick=$('history').selectedIndex;row().left=row().right=0;dirty=true;show(i)},'onchange')
+bind('assign',()=>{let r=row();for(let x of p.rows)if(x.speaker===r.speaker)x.voice=r.voice;dirty=true;statusMsg('Voice assigned · generate new takes to hear it')})
+for(let [id,d] of [['earlier',-.05],['later',.05]])bind(id,()=>{let r=row();if(r.start+d<0)return;r.start=num(r.start+d);r.end=num(r.end+d);dirty=true;show(i)})
+bind('reset',()=>{row().left=row().right=row().offset=0;dirty=true;show(i)})
+bind('file',()=>{let f=$('file').files[0];if(!f)return;stop();if(url)URL.revokeObjectURL(url);v.src=url=URL.createObjectURL(f);$('media').textContent=f.name},'onchange')
+v.onerror=()=>{if(url)statusMsg('Video codec unsupported. Try H.264 MP4. SRT and WAV still work.')};
+v.ontimeupdate=()=>{const r=p?.rows.find(x=>v.currentTime>=x.start&&v.currentTime<x.end);$('sub').textContent=r?.text||''}
+for(let id of ['srt','orig'])bind(id,async()=>{let file=$(id).files[0];if(!file)return;$(id).value='';let rows=await api('parse',{text:await file.text()});if(id==='srt'){if((p.rows.length>1||row().text||take(row()))&&!confirm('Replace current lines and take selections? Use a new project to keep them.'))return;p.rows=rows;show(0);await save();statusMsg(rows.length+' lines imported')}
+else{let hits=0;for(let r of p.rows){let found=rows.find(x=>Math.abs(r.start-x.start)<.16);if(found){r.source=found.text;hits++}}show(i);await save();statusMsg(hits+' lines matched by time')}},'onchange')
+async function context(){if(!ac)ac=new AudioContext({sampleRate:24000});await ac.resume();return ac}
+async function read(t){let response=await fetch(path(t));if(!response.ok)throw Error('Missing take. Generate again.');return ac.decodeAudioData(await response.arrayBuffer())}
+function saveFile(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),90000)}
+function wav(samples){let b=new ArrayBuffer(44+samples.length*2),d=new DataView(b);function str(o,s){for(let j=0;j<s.length;j++)d.setUint8(o+j,s.charCodeAt(j))}str(0,'RIFF');d.setUint32(4,b.byteLength-8,true);str(8,'WAVEfmt ');[16,1,1,24000,48000,2,16].forEach((x,j)=>d[j===0||j===3||j===4?'setUint32':'setUint16']([16,20,22,24,28,32,34][j],x,true));str(36,'data');d.setUint32(40,b.byteLength-44,true);samples.forEach((v,j)=>d.setInt16(44+j*2,Math.max(-1,Math.min(1,v))*32767,true));return new Blob([b],{type:'audio/wav'})}
+async function mix(single=false,video=false){
+ if((single?[row()]:p.rows).some(stale)&&!confirm('Some takes use older text, voice or emotion settings. Continue with the saved audio?'))throw Error('Dub the edited lines before export.')
+ await context();let rows=single?[row()]:p.rows.filter(take);if(!rows.length||!take(rows[0]))throw Error('Generate a take first.')
+ const begin=single?row().start+row().offset/1000:0,end=video?v.duration:Math.max(...rows.map(r=>r.end+r.offset/1000))
+ if(begin<0||!Number.isFinite(end)||end<=begin||end-begin>7200)throw Error('Check video duration, timings and shift. Maximum mix length is two hours.')
+ let out=new Float32Array(Math.ceil((end-begin)*24000));let n=0
+ for(let r of rows){
+  if(cancel)throw Error('Stopped');if(!single)statusMsg('Mixing '+(++n)+' / '+rows.length)
+  let audio=await read(take(r)),start=Math.round(r.left*24),stopAt=audio.length-Math.round(r.right*24),span=r.end-r.start
+  if(start<0||stopAt>audio.length||start>=stopAt||span<=0)throw Error('Check trim or timing near '+r.start+' s')
+  let samples=audio.getChannelData(0).subarray(start,stopAt),offset=Math.round((r.start+r.offset/1000-begin)*24000)
+  if(offset<0||offset>=out.length)throw Error('Shift outside the timeline near '+r.start+' s')
+  let maxN=Math.min(Math.round(span*24000),out.length-offset)
+  if(samples.length>maxN+120){samples=fitSpeech(samples,maxN)}
+  for(let j=0;j<Math.min(maxN,samples.length);j++)out[offset+j]+=samples[j]
+ }
+ return {out,begin,end}
+}
+function fitSpeech(x,n){
+ if(n<960||x.length/n>2.5)throw Error('Dialogue too long. Extend its end time or shorten the words.')
+ let y=new Float32Array(n),hop=480,blend=180
+ for(let j=0;j<n;j+=hop){
+  let pos=Math.min(x.length-hop-blend,Math.round(j*(x.length-hop)/Math.max(1,n-hop)))
+  if(j){let best=Infinity,winner=pos;for(let k=Math.max(0,pos-110);k<=Math.min(pos+110,x.length-hop-blend);k+=3){
+   let cost=0;for(let m=0;m<blend&&j+m<n;m+=3)cost+=(y[j+m]-x[k+m])**2
+   if(cost<best){best=cost;winner=k}}pos=winner}
+  for(let m=0;m<hop+blend&&j+m<n;m++){let t=j?Math.min(1,m/blend):1;y[j+m]=y[j+m]*(1-t)+x[pos+m]*t}
+ }return y
+}
+async function play(single,original=false,video=false){
+ stop();if(original){if(!url)throw Error('Open a video first.');v.currentTime=single?row().start:0;v.muted=false;await v.play();if(single)stopTimer=setTimeout(stop,Math.max(.04,row().end-row().start)*1000);return}
+ if(video&&(!url||!v.videoWidth||!v.captureStream||!window.MediaRecorder))throw Error('Open a playable video in Edge or Chrome for WebM export.')
+ const {out,begin,end}=await mix(single,video)
+ let b=ac.createBuffer(1,out.length,24000);b.copyToChannel(out,0)
+ let node=ac.createBufferSource();node.buffer=b;sourceNode=node
+ if(url&&v.readyState){v.muted=true;v.currentTime=begin;if(v.seeking)await new Promise(done=>{v.addEventListener('seeked',done,{once:true});setTimeout(done,2000)})}
+ if(video){
+  const dest=ac.createMediaStreamDestination();node.connect(dest)
+  let stream=v.captureStream();let tracks=stream.getVideoTracks();if(!tracks.length)throw Error('No video track. Try MP4 in Chrome.')
+  let rec=recording=new MediaRecorder(new MediaStream([tracks[0],...dest.stream.getAudioTracks()]),{mimeType:'video/webm'}),chunks=[]
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+  rec.onstop=()=>{if(chunks.length)saveFile(new Blob(chunks,{type:'video/webm'}),'QuickDub.webm');recording=null;statusMsg('Recording stopped · check the WebM download')}
+  rec.start(1000);statusMsg('Exporting in real time · keep the tab open. Stop ends recording.')
+ }else node.connect(ac.destination)
+ if(url&&v.readyState)await v.play()
+ node.onended=()=>{if(sourceNode===node)stop()};node.start()
+ if(!video)statusMsg(single?'Playing dubbed line':'Playing generated takes only')
+}
+async function busy(fn){if(working)return;if(recording)throw Error('Stop the video recording first.');working=true;cancel=false;document.body.classList.add('working');$('project').disabled=true;document.querySelector('main').inert=true
+ try{await fn()}catch(e){stop();throw e}finally{working=false;document.body.classList.remove('working');$('project').disabled=false;document.querySelector('main').inert=false}}
+bind('cancel',()=>{cancel=true;statusMsg('Stopping after the current line…')})
+async function generate(batch){
+ stop();await context();await save()
+ let indices=batch?p.rows.map((r,n)=>n).filter(n=>!take(p.rows[n])&&p.rows[n].text.trim()):[i]
+ if(!indices.length){statusMsg('No missing lines');return}
+ let ready=0
+ for(let n of indices){
+  if(cancel)break
+  let r=p.rows[n];statusMsg('Generating '+(ready+1)+' / '+indices.length+' · line '+(n+1)+' · '+r.voice)
+  let t=await api('dub',{id:p.id,row:r});t.spoken=r.spoken_text||'';r.pick=r.takes.push(t)-1;r.left=r.right=0;ready++
+  await api('save',p);update();render()
+ }
+ show(i);statusMsg(ready+' takes saved')
+ if(!batch&&!cancel)await play(true)
+}
+bind('generate',()=>busy(()=>generate(false)));bind('take',()=>busy(()=>generate(false)));bind('batch',()=>busy(()=>generate(true)))
+bind('original',()=>play(false,true));bind('oline',()=>play(true,true));bind('dline',()=>busy(()=>play(true)));bind('dubbed',()=>busy(()=>play(false)));bind('stop',()=>stop())
+bind('raw',async()=>{stop();if(!take(row()))throw Error('Generate a take first');rawAudio=new Audio(path(take(row())));await rawAudio.play()})
+bind('export',()=>busy(async()=>{await save();let f=$('format').value;if(f.endsWith('SRT')){let text=await api('srt',{rows:p.rows,tagged:f==='QuickDub SRT'});saveFile(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}),f.replace(' ','_')+'.srt')}
+else if(f==='Dub WAV'){let {out}=await mix();saveFile(wav(out),'QuickDub.wav');statusMsg('WAV ready')}
+else await play(false,false,true)}))
+window.onbeforeunload=e=>{if(dirty||working||recording){e.preventDefault();e.returnValue=''}}
+async function init(){let l=await api('list');options('voice',l.voices);options('emotion',l.styles);let recent=l.items.find(x=>x.status==='Active');await load(recent?await api('open',recent):await api('new',{name:'Telugu dub'}))}
+init().catch(error)
+</script></html>
